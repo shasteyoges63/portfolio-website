@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Modern Portfolio Design System - Dark theme with electric accents */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Dark Portfolio Theme */
+    --background: 220 13% 9%;
+    --foreground: 220 9% 95%;
+
+    --card: 220 13% 12%;
+    --card-foreground: 220 9% 95%;
+
+    --popover: 220 13% 12%;
+    --popover-foreground: 220 9% 95%;
+
+    /* Electric Blue Primary */
+    --primary: 200 100% 60%;
+    --primary-foreground: 220 13% 9%;
+
+    /* Glass/Secondary Effects */
+    --secondary: 220 13% 15%;
+    --secondary-foreground: 220 9% 85%;
+
+    --muted: 220 13% 15%;
+    --muted-foreground: 220 9% 65%;
+
+    /* Cyan Accent */
+    --accent: 180 100% 50%;
+    --accent-foreground: 220 13% 9%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 220 9% 95%;
+
+    --border: 220 13% 20%;
+    --input: 220 13% 15%;
+    --ring: 200 100% 60%;
+
+    --radius: 0.75rem;
+
+    /* Custom Portfolio Colors */
+    --electric: 200 100% 60%;
+    --electric-glow: 200 100% 70%;
+    --cyan-bright: 180 100% 50%;
+    --purple-accent: 270 100% 70%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--electric)), hsl(var(--cyan-bright)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--background)), hsl(220 13% 12%));
+    --gradient-card: linear-gradient(145deg, hsl(220 13% 12% / 0.8), hsl(220 13% 15% / 0.4));
+    
+    /* Shadows & Effects */
+    --shadow-electric: 0 0 40px hsl(var(--electric) / 0.3);
+    --shadow-glow: 0 10px 40px hsl(var(--electric) / 0.2);
+    --shadow-card: 0 10px 30px hsl(220 13% 5% / 0.5);
+    
+    /* Glass Morphism */
+    --glass-bg: hsl(220 13% 15% / 0.1);
+    --glass-border: hsl(220 13% 25% / 0.2);
+    --glass-shadow: 0 8px 32px hsl(220 13% 5% / 0.3);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* Light mode disabled - Portfolio uses dark theme only */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Glass Card Effect */
+  .glass-card {
+    @apply backdrop-blur-md border border-white/10;
+    background: var(--glass-bg);
+    box-shadow: var(--glass-shadow);
+  }
+
+  /* Electric Glow Effect */
+  .electric-glow {
+    box-shadow: var(--shadow-electric);
+  }
+
+  /* Particle Background */
+  .particle-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+
+  /* Hero Text Gradient */
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Hover Animations */
+  .hover-glow {
+    transition: var(--transition-smooth);
+  }
+
+  .hover-glow:hover {
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
+  }
+
+  /* Button Variants */
+  .btn-electric {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90;
+    box-shadow: var(--shadow-glow);
+    transition: var(--transition-smooth);
+  }
+
+  .btn-electric:hover {
+    box-shadow: var(--shadow-electric);
+    transform: translateY(-1px);
+  }
+
+  .btn-glass {
+    @apply glass-card text-foreground hover:bg-white/5;
+    transition: var(--transition-smooth);
+  }
+}
